@@ -1543,6 +1543,12 @@ def _fused_moe_impl(
                 os.environ.get("AITER_GFX942_DSV41_A16WMIX_TP8EP1", "0") == "1"
                 and (model_dim, inter_dim, E, topk) == (5120, 384, 384, 6)
             )
+            or (
+                # DSV4-Pro TP8/EP1; the sglang loader applies the matching
+                # exact preshuffle behind the same env.
+                os.environ.get("AITER_GFX942_DSV4_PRO_A16WMIX", "0") == "1"
+                and (model_dim, inter_dim, E, topk) == (7168, 384, 384, 6)
+            )
         )
         and activation == ActivationType.Silu
         and quant_type == QuantType.per_1x32
